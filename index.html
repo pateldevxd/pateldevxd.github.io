@@ -15,9 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module" src="scene.js"></script>
+<script type="module" src="dorks.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -141,30 +142,35 @@
 <section id="dorkpilot" class="band mist">
   <div class="wrap">
     <div class="split even">
+      <h2>Finding exactly what you’re after on Google</h2>
+      <p>A normal search casts a wide net. Google also understands precise queries, known as dorks, that target one website, one file type or an exact phrase. Every rule you add narrows the net.</p>
+    </div>
+    <div class="finder">
+      <div class="rules" role="group" aria-label="Search rules">
+        <button type="button" aria-pressed="true"><code>site:arxiv.org</code><span>Only this website</span></button>
+        <button type="button" aria-pressed="true"><code>intitle:"pill identification"</code><span>Phrase in the title</span></button>
+        <button type="button" aria-pressed="true"><code>filetype:pdf</code><span>Only PDF files</span></button>
+        <button type="button" aria-pressed="true"><code>-survey</code><span>Without this word</span></button>
+      </div>
+      <div class="pages" aria-hidden="true"></div>
+      <p class="legend"><b class="count" role="status"></b><span>An illustration with made-up pages. Tap a rule to switch it on or off.</span></p>
+    </div>
+    <div class="trio">
       <div>
-        <h2>Finding exactly what you’re after on Google</h2>
-        <p>A normal Google search casts a wide net. Google also understands precise queries, known as dorks, that target one website, one file type or an exact phrase in a page title.</p>
-        <p>DorkPilot is my Chrome extension for working through whole lists of them. It opens each search on Google, Bing, DuckDuckGo or Brave, saves the results, removes duplicates and exports everything to CSV, Excel or JSON.</p>
-        <p>You start each search yourself, and it follows robots.txt when it visits pages. It is written in plain JavaScript with 39 unit tests, plus browser tests in a real Chrome.</p>
+        <h3>DorkPilot</h3>
+        <p>My Chrome extension works through whole lists of these queries on Google, Bing, DuckDuckGo or Brave. You start each search; it saves the results, removes duplicates and exports them to CSV, Excel or JSON.</p>
+        <p>Plain JavaScript, with 39 unit tests and browser tests in a real Chrome.</p>
         <p class="links"><a class="btn" href="https://github.com/pateldevxd/jobpilote">View the code</a></p>
       </div>
-      <dl class="query">
-        <div><dt>site:arxiv.org</dt><dd>Search only this website</dd></div>
-        <div><dt>intitle:"pill identification"</dt><dd>The page title must contain this phrase</dd></div>
-        <div><dt>filetype:pdf</dt><dd>Show only PDF files</dd></div>
-        <div><dt>-survey</dt><dd>Leave out pages with this word</dd></div>
-      </dl>
-    </div>
-    <div class="trio duo">
       <div>
         <h3>Google query collection</h3>
         <p>Search queries for machine learning roles in Germany. I scored a first batch on a test run of 168 results, and the best query returned 8 relevant hits out of 9.</p>
-        <p><a href="https://github.com/pateldevxd/jobdash">See the queries</a></p>
+        <p class="links"><a class="btn line" href="https://github.com/pateldevxd/jobdash">See the queries</a></p>
       </div>
       <div>
         <h3>Dork Engine</h3>
         <p>An early-stage plan for generating search queries and checking by hand which ones reliably find the right pages. So far it sets out the goals and scope.</p>
-        <p><a href="https://github.com/pateldevxd/dork-engine">Read the plan</a></p>
+        <p class="links"><a class="btn line" href="https://github.com/pateldevxd/dork-engine">Read the plan</a></p>
       </div>
     </div>
   </div>
