@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dev Rojmala CV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+@page{size:A4;margin:9mm 14mm}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:182mm;font:9pt/1.34 Manrope,sans-serif;color:#17171a}
+h1{font-size:25pt;line-height:1.1;margin:0;letter-spacing:-.02em}
+.role{font-size:11pt;font-weight:700;color:#a14f2b;margin:1mm 0}
+h2{font-size:11pt;margin:2.8mm 0 1.3mm;padding-bottom:1mm;border-bottom:1px solid #b9bbc0}
+h3{font-size:10pt;margin:0;display:flex;justify-content:space-between;gap:6mm}
+h3 span{font-weight:600;color:#55565c;white-space:nowrap}
+p{margin:.6mm 0 0}ul{margin:.8mm 0 2.4mm;padding-left:4.5mm}li{margin:.4mm 0}
+a{color:inherit;text-decoration:none}.sk p{margin:.8mm 0}
+</style></head><body>
+<h1>Dev Rojmala</h1>
+<p class="role">Backend and Software Developer | Machine Learning and Computer Vision | Data Engineering</p>
+<p><a href="mailto:devrojmala77@gmail.com">devrojmala77@gmail.com</a> | <a href="https://www.linkedin.com/in/dev-rojmala">linkedin.com/in/dev-rojmala</a> | <a href="https://github.com/pateldevxd">github.com/pateldevxd</a> | <a href="https://medium.com/@devrojmala77">medium.com/@devrojmala77</a></p>
+
+<h2>Profile</h2>
+<p>AI student who builds APIs, data pipelines and services in Python, and the machine learning models behind them. I take projects from raw data to a working, tested application, and I enjoy tracking down why something is slow or failing.</p>
+
+<h2>Projects</h2>
+<h3>MedicineAI: pill identification service <span>Python, FastAPI, PyTorch, TensorRT, FAISS</span></h3>
+<ul>
+<li>Built a REST API and web app that identify a pill among 4,902 types from one or two photos, on an 8 GB NVIDIA Jetson.</li>
+<li>Added upload checks, clear error responses, a health endpoint and locking so that requests share the GPU safely.</li>
+<li>Answered a front and back photo in about 240 ms, including finding the pill and running four models.</li>
+<li>Raised top-1 accuracy on the ePillID benchmark from under 1% to 94.7% with a six-model ensemble.</li>
+<li>Cut model time per image from 15.7 ms to 3.4 ms (ResNet50) with TensorRT, with no loss of accuracy.</li>
+<li>Matched 99.7% of pill types to drug names by joining the dataset with the FDA’s public drug directory.</li>
+</ul>
+<h3>Retail sales analytics <span>SQL, PySpark, Airflow, BigQuery, scikit-learn</span></h3>
+<ul>
+<li>Built a daily Airflow pipeline over about 100,000 real orders, with six data quality checks that stop a bad run.</li>
+<li>Designed a star schema and wrote business queries with CTEs, window functions and cohort analysis.</li>
+<li>Created Spark feature tables and wrote BigQuery SQL for partitioned, clustered tables.</li>
+<li>Forecast weekly demand with 6% lower error than a four-week average.</li>
+</ul>
+<h3>ePillID benchmark: open-source fixes <span>Python, PyTorch, CUDA</span></h3>
+<ul>
+<li>Moved a 2020 research codebase from Python 3.6 to PyTorch 2.8 on the Jetson, and made training resume after a crash.</li>
+<li>Traced and fixed a leak of 300 to 600 MB per validation, and submitted the fixes as a pull request.</li>
+</ul>
+<h3>Krones Vision AI Challenge (Kaggle) <span>PyTorch, EfficientNetV2, Albumentations</span></h3>
+<ul>
+<li>Combined image features with bottle type data, raising the public leaderboard score from 0.960 to 0.963.</li>
+</ul>
+
+<h2>Experience</h2>
+<h3>Data Analyst Intern, Divya Study Abroad, Rajkot, India <span>Apr 2024 to Sep 2024</span></h3>
+<ul>
+<li>Cleaned and queried data with SQL (MySQL, PostgreSQL), Python and advanced Excel (Power Query, pivot tables).</li>
+<li>Processed large datasets with PySpark and built ETL pipelines with Apache Airflow.</li>
+<li>Built regression, classification and forecasting models with scikit-learn.</li>
+<li>Worked with cloud data on Google BigQuery, AWS and Microsoft Azure, and made dashboards in Power BI and Tableau.</li>
+</ul>
+
+<h2>Education</h2>
+<h3>B.Sc. Artificial Intelligence, TH Deggendorf <span>Oct 2024 to Feb 2028 (expected)</span></h3>
+<h3>BTech studies, Computer Engineering, Indus University <span>Aug 2022 to Jul 2023</span></h3>
+
+<h2>Skills</h2>
+<div class="sk">
+<p><b>Languages:</b> Python, SQL, JavaScript, Bash, Java, C++, Rust, HTML, CSS, DAX</p>
+<p><b>Backend:</b> FastAPI, Uvicorn, REST API design, Node.js, SQLAlchemy, authentication, input validation, error handling, multithreading, background jobs, retries, logging, health checks, unit and end-to-end testing</p>
+<p><b>Databases:</b> MySQL, PostgreSQL, SQLite, DuckDB, database design, indexing, star schemas, window functions, CTEs</p>
+<p><b>Data and cloud:</b> PySpark, Apache Airflow, ETL pipelines, data quality checks, Google BigQuery, AWS, Microsoft Azure</p>
+<p><b>Machine learning:</b> PyTorch, scikit-learn, timm, metric learning, fine-tuning, ensembling, cross-validation, forecasting</p>
+<p><b>Computer vision and edge AI:</b> OpenCV, object detection, image retrieval, TensorRT, ONNX, CUDA, FAISS, NVIDIA Jetson</p>
+<p><b>Analytics:</b> pandas, NumPy, Matplotlib, Seaborn, Power BI, Tableau, advanced Excel, Jupyter</p>
+<p><b>Tools:</b> Git, GitHub, Linux, systemd, tmux, SSH, Tailscale, VS Code, Kaggle</p>
+</div>
+
+<h2>Certifications and writing</h2>
+<p><b>Certifications:</b> Python Programming, Responsive Websites with HTML and CSS, Pre Security, Web Security, Capture the Flag</p>
+<p><b>Article:</b> <a href="https://medium.com/@devrojmala77/from-1-to-94-7-teaching-an-8-gb-jetson-to-identify-pills-a5e77e676fcb">From 1% to 94.7%: Teaching an 8 GB Jetson to Identify Pills</a></p>
+</body></html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Rojmala, backend and software developer</title>
+<meta name="description" content="Dev Rojmala is a backend and software developer studying AI in Germany. APIs, data pipelines and computer vision projects, with code.">
+<meta property="og:title" content="Dev Rojmala">
+<meta property="og:description" content="Backend and software developer, studying AI in Germany.">
+<link rel="canonical" href="https://pateldevxd.github.io/">
+<meta property="og:url" content="https://pateldevxd.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17171a">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="scene.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero dark" id="about">
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <nav aria-label="Main">
+    <a class="name" href="#about">Dev Rojmala</a>
+    <span><a href="#backend">Work</a><a href="#skills">Skills</a><a class="opt" href="#background">Background</a><a href="#contact">Contact</a></span>
+  </nav>
+  <div class="open">
+    <div class="intro">
+      <h1>Hi, I’m Dev Rojmala</h1>
+      <p class="lead">I’m a backend and software developer, studying AI in Germany.</p>
+      <p>I build APIs, data pipelines and services that keep running, mostly in Python. I’m studying for a B.Sc. in Artificial Intelligence at the Deggendorf Institute of Technology, so I can also build the models behind them.</p>
+      <p>My latest project recognises 4,902 types of pills from photos on a single 8 GB NVIDIA Jetson, with a web app and REST API on top. I took it from 1% accuracy to 94.7%.</p>
+      <p>Before that I was a data analyst intern, working with SQL, Spark pipelines and forecasts.</p>
+      <p class="links"><a class="btn" href="#backend">See my work</a><a class="btn line" href="Dev-Rojmala-CV.pdf" download>Download CV</a><a class="btn line" href="#contact">Contact</a></p>
+    </div>
+    <div class="stage"><img class="me" src="images/dev-cutout.webp" width="1100" height="1090" alt="Dev Rojmala, smiling, in a black sweater"></div>
+  </div>
+  <button id="motion" type="button" aria-label="Pause animation" hidden><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="pause" d="M5 4h3.5v12H5zM11.500 4H15v12h-3.500z"/><path class="play" d="M6 3.500l10 6.500-10 6.500z"/></svg></button>
+</header>
+
+<main id="main">
+<section id="backend" class="band mist">
+  <div class="wrap">
+    <div class="head">
+      <h2>Backends that keep running</h2>
+      <p>I like clear APIs, sensible databases and systems that cope when something fails. Here is how I’ve done that in my projects.</p>
+    </div>
+    <div class="trio">
+      <div>
+        <h3>Serving an AI model</h3>
+        <p>MedicineAI runs on a FastAPI service. It checks each upload, takes turns on the GPU so requests don’t collide, and searches 9,804 reference images for the best match.</p>
+      </div>
+      <div>
+        <h3>Pipelines that check their data</h3>
+        <p>My retail project runs as a daily Airflow pipeline, from raw files to a SQL database and Spark tables. Six quality checks stop the run before bad data gets any further.</p>
+      </div>
+      <div>
+        <h3>Recovering from crashes</h3>
+        <p>When a memory leak kept killing long training runs, I found the cause and fixed it. I also made every run save its full state, so a crash costs one epoch at most.</p>
+      </div>
+    </div>
+    <p class="links"><a class="btn" href="https://github.com/pateldevxd/MedicineAI/blob/main/scripts/serve_api.py">MedicineAI API code</a><a class="btn line" href="https://github.com/pateldevxd/retail-sales-analytics/tree/main/airflow">Data pipeline code</a></p>
+  </div>
+</section>
+
+<section id="medicineai" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>MedicineAI went from 1% to 94.7%</h2>
+      <p>Most pill types have a single reference image per side, and thousands of them are small white tablets that differ only in an imprint. My first training runs barely learned at all.</p>
+    </div>
+
+    <div class="bars" role="list" aria-label="Top-1 accuracy on held-out test pairs">
+      <div role="listitem"><span>First attempts, batch of 4 to 8</span><i style="--v:.8%"></i><b>0.8%</b></div>
+      <div role="listitem"><span>Batch of 32, mixed precision</span><i style="--v:89.3%"></i><b>89.3%</b></div>
+      <div role="listitem"><span>Deeper ResNet101</span><i style="--v:93.3%"></i><b>93.3%</b></div>
+      <div role="listitem" class="top"><span>Six models, four rotations</span><i style="--v:94.7%"></i><b>94.7%</b></div>
+    </div>
+    <p class="note">Top-1 accuracy on the ePillID benchmark’s held-out fold: 626 front and back photo pairs against 4,902 pill types. The ResNet101 figure is the better of two runs; the other scored 89.9%.</p>
+
+    <div class="split">
+      <div>
+        <h3>The problem was the batch, not the model</h3>
+        <p>To fit in memory, I had been training on batches of 4 to 8 images. The sampler needs about 7 images per pill type, so each batch held just one type and the model had almost nothing to contrast it with.</p>
+        <p>I profiled memory use, moved the backbone to mixed precision and kept the sensitive loss layers in full precision. That made room for batches of 32, and training took off.</p>
+        <h3>Then I made it fast</h3>
+        <p>Compiled to TensorRT, a ResNet50 embeds a photo in 3.4 ms, 4.7 times faster than PyTorch, with the same test accuracy. The full web app finds the pill, runs four models and answers a front and back pair in about 240 ms.</p>
+        <h3>Where it still falls short</h3>
+        <p>The four-model version in the app scores 94.9% on close-ups but 87.5% on synthetic uncropped scenes. Blur hurts it most, and it can’t yet say “I don’t know this pill”. It is a research project, not a medical device.</p>
+        <p class="links"><a class="btn" href="https://medium.com/@devrojmala77/from-1-to-94-7-teaching-an-8-gb-jetson-to-identify-pills-a5e77e676fcb">Read the article</a><a class="btn line" href="https://github.com/pateldevxd/MedicineAI">View the code</a></p>
+      </div>
+      <figure>
+        <img src="images/medicineai-app.png" width="1000" height="1250" loading="lazy" alt="MedicineAI web app showing front and back photos of a red capsule, with Ramipril ranked first among five matches">
+        <figcaption>An earlier version of the web app, correctly matching a test capsule to Ramipril.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="opensource" class="band dark">
+  <div class="wrap split even">
+    <h2>Bringing an open-source benchmark back to life</h2>
+    <div class="about">
+      <p>MedicineAI builds on ePillID, a research benchmark from 2020 written for Python 3.6. I got it running on PyTorch 2.8 on the Jetson and fixed crashes with current versions of PyTorch and NumPy.</p>
+      <p>I also traced a leak that lost 300 to 600 MB of memory at every validation. I’ve submitted the fixes to the original project.</p>
+      <p class="links"><a class="btn" href="https://github.com/usuyama/ePillID-benchmark/pull/11">See the pull request</a><a class="btn line" href="https://github.com/pateldevxd/ePillID-benchmark/tree/medicineai-jetson">View my version</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="retail" class="band mist">
+  <div class="wrap split even">
+    <div>
+      <h2>Late deliveries cost a store its good reviews</h2>
+      <p>An end-to-end analysis of about 100,000 real orders from Olist, a Brazilian marketplace. It runs from raw CSVs through SQL, Spark and a daily Airflow pipeline to forecasting models.</p>
+      <p>The weekly demand forecast has 6% lower error than a four-week average. Predicting repeat buyers proved much harder: first-order data is only a weak signal, with an AUC of 0.57.</p>
+      <p class="links"><a class="btn" href="https://github.com/pateldevxd/retail-sales-analytics">View the code</a></p>
+    </div>
+    <div class="stars">
+      <p><b>4.3</b><span>average stars when an order arrives early or on time</span></p>
+      <p><b>1.7</b><span>average stars when it arrives six or more days late</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="krones" class="band">
+  <div class="wrap split even">
+    <div class="score"><b>0.963</b><span>public leaderboard score, up from a 0.960 baseline</span></div>
+    <div>
+      <h2>Telling the model which bottle it was looking at</h2>
+      <p>For the Krones Vision AI Challenge on Kaggle, I combined EfficientNetV2 image features with a learned embedding of the bottle type. Five-fold validation rose from 0.947 to 0.952 with the change.</p>
+      <p class="links"><a class="btn" href="https://github.com/pateldevxd/krones-vision-ai">View the code</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="band dark">
+  <div class="wrap">
+    <div class="head">
+      <h2>Skills</h2>
+      <p>The languages, tools and methods I work with.</p>
+    </div>
+    <div class="skills">
+      <div><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>C++</li><li>Rust</li><li>SQL</li><li>JavaScript</li><li>Bash</li><li>HTML</li><li>CSS</li><li>DAX</li></ul></div>
+      <div><h3>Backend</h3><ul><li>FastAPI</li><li>Uvicorn</li><li>Node.js</li><li>REST API design</li><li>JSON APIs</li><li>HTTP servers</li><li>Token authentication</li><li>Input validation</li><li>Error handling</li><li>File uploads</li><li>Database design</li><li>SQL indexing</li><li>MySQL</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Multithreading</li><li>Background jobs</li><li>Job scheduling</li><li>Retries and backoff</li><li>Health checks</li><li>Logging</li><li>Third-party API integration</li><li>FAISS vector search</li><li>Model serving</li><li>Linux services</li></ul></div>
+      <div><h3>Machine learning</h3><ul><li>PyTorch</li><li>torchvision</li><li>timm</li><li>scikit-learn</li><li>Gradient boosting</li><li>Metric learning</li><li>Transfer learning</li><li>Fine-tuning</li><li>Ensembling</li><li>Cross-validation</li><li>Demand forecasting</li><li>Classification</li><li>Regression</li><li>Feature engineering</li><li>Mixed-precision training</li></ul></div>
+      <div><h3>Computer vision</h3><ul><li>Image classification</li><li>Object detection</li><li>Image retrieval</li><li>Embeddings</li><li>Similarity search</li><li>Low-shot recognition</li><li>ResNet</li><li>EfficientNetV2</li><li>Faster R-CNN</li><li>ArcFace</li><li>Triplet and contrastive loss</li><li>OpenCV</li><li>Pillow</li><li>Albumentations</li><li>imgaug</li><li>Data augmentation</li><li>Synthetic data</li><li>Test-time augmentation</li></ul></div>
+      <div><h3>Edge AI and speed</h3><ul><li>NVIDIA Jetson Orin NX</li><li>JetPack</li><li>CUDA</li><li>TensorRT</li><li>ONNX</li><li>fp16 inference</li><li>Latency benchmarking</li><li>GPU memory profiling</li></ul></div>
+      <div><h3>Data engineering</h3><ul><li>PySpark</li><li>Apache Airflow</li><li>Google BigQuery</li><li>AWS</li><li>Microsoft Azure</li><li>ETL pipelines</li><li>Data cleaning</li><li>Data quality checks</li><li>Star schemas</li><li>Partitioning and clustering</li><li>SQLite</li><li>DuckDB</li></ul></div>
+      <div><h3>Analytics</h3><ul><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Tableau</li><li>Power BI</li><li>Advanced Excel</li><li>Power Query</li><li>Pivot tables</li><li>Jupyter</li><li>Exploratory analysis</li><li>Window functions</li><li>CTEs</li><li>Cohort retention</li><li>RFM segmentation</li></ul></div>
+      <div><h3>Web and security</h3><ul><li>Responsive design</li><li>Unit and end-to-end tests</li><li>Web security basics</li><li>Capture the flag</li></ul></div>
+      <div><h3>Systems and tools</h3><ul><li>Linux</li><li>Command-line tools</li><li>Ubuntu</li><li>Git</li><li>GitHub</li><li>Git submodules</li><li>systemd</li><li>tmux</li><li>SSH</li><li>Tailscale</li><li>VS Code</li><li>Kaggle</li></ul></div>
+      <div><h3>How I work</h3><ul><li>Experiment tracking</li><li>Held-out evaluation</li><li>Error analysis</li><li>Stress testing</li><li>Memory-leak debugging</li><li>Reproducing papers</li><li>Porting legacy code</li><li>Technical writing</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="background" class="band mist">
+  <div class="wrap">
+    <h2>Education and experience</h2>
+    <div class="past">
+      <article>
+        <p class="when">Oct 2024 to Feb 2028 (expected)</p>
+        <div><h3>B.Sc. Artificial Intelligence</h3>
+        <p>Deggendorf Institute of Technology, Germany</p></div>
+      </article>
+      <article>
+        <p class="when">Apr 2024 to Sep 2024</p>
+        <div><h3>Data Analyst Intern</h3>
+        <p>Divya Study Abroad, Rajkot, India</p>
+        <ul>
+          <li>Cleaned and queried data with SQL and advanced Excel, and analysed it in Python.</li>
+          <li>Built regression, classification and forecasting models with scikit-learn.</li>
+          <li>Processed large datasets with PySpark and built ETL pipelines with Apache Airflow.</li>
+          <li>Worked with cloud data on Google BigQuery, AWS and Microsoft Azure.</li>
+          <li>Made dashboards in Power BI and Tableau.</li>
+        </ul></div>
+      </article>
+      <article>
+        <p class="when">Aug 2022 to Jul 2023</p>
+        <div><h3>BTech studies in Computer Engineering</h3>
+        <p>Indus University, Ahmedabad, India</p></div>
+      </article>
+      <article>
+        <p class="when">Certifications</p>
+        <div><p>Python Programming, Build Responsive Real-World Websites with HTML and CSS, Pre Security, Web Security, Capture the Flag</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="band dark">
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p>Questions about a project, or want to work together? Send me an email.</p>
+    <p class="links"><a class="btn" href="mailto:devrojmala77@gmail.com">devrojmala77@gmail.com</a><a class="btn line" href="Dev-Rojmala-CV.pdf" download>Download CV</a><a class="btn line" href="https://www.linkedin.com/in/dev-rojmala/">LinkedIn</a><a class="btn line" href="https://github.com/pateldevxd/">GitHub</a><a class="btn line" href="https://medium.com/@devrojmala77">Medium</a></p>
+  </div>
+</footer>
+</body>
+</html>
