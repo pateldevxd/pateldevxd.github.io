@@ -36,7 +36,7 @@
       <p>I build APIs, data pipelines and services that keep running, mostly in Python. I’m studying for a B.Sc. in Artificial Intelligence at the Deggendorf Institute of Technology, so I can also build the models behind them.</p>
       <p>My latest project recognises 4,902 types of pills from photos on a single 8 GB NVIDIA Jetson, with a web app and REST API on top. I took it from 1% accuracy to 94.7%.</p>
       <p>Before that I was a data analyst intern, working with SQL, Spark pipelines and forecasts.</p>
-      <p class="links"><a class="btn" href="#backend">See my work</a><a class="btn line" href="Dev-Rojmala-CV.pdf" download>Download CV</a><a class="btn line" href="#contact">Contact</a></p>
+      <p class="links"><a class="btn" href="#backend">See my work</a><a class="btn line" href="Dev-Rojmala-CV.pdf" data-goatcounter-click="download-cv" download>Download CV</a><a class="btn line" href="#contact">Contact</a></p>
     </div>
     <div class="stage"><img class="me" src="images/dev-cutout.webp" width="1100" height="1090" alt="Dev Rojmala, smiling, in a black sweater"></div>
   </div>
@@ -64,7 +64,7 @@
         <p>When a memory leak kept killing long training runs, I found the cause and fixed it. I also made every run save its full state, so a crash costs one epoch at most.</p>
       </div>
     </div>
-    <p class="links"><a class="btn" href="https://github.com/pateldevxd/MedicineAI/blob/main/scripts/serve_api.py">MedicineAI API code</a><a class="btn line" href="https://github.com/pateldevxd/retail-sales-analytics/tree/main/airflow">Data pipeline code</a></p>
+    <p class="links"><a class="btn" href="https://github.com/pateldevxd/MedicineAI/blob/main/scripts/serve_api.py" data-goatcounter-click="code-medicineai-api">MedicineAI API code</a><a class="btn line" href="https://github.com/pateldevxd/retail-sales-analytics/tree/main/airflow" data-goatcounter-click="code-retail-airflow">Data pipeline code</a></p>
   </div>
 </section>
 
@@ -92,7 +92,7 @@
         <p>Compiled to TensorRT, a ResNet50 embeds a photo in 3.4 ms, 4.7 times faster than PyTorch, with the same test accuracy. The full web app finds the pill, runs four models and answers a front and back pair in about 240 ms.</p>
         <h3>Where it still falls short</h3>
         <p>The four-model version in the app scores 94.9% on close-ups but 87.5% on synthetic uncropped scenes. Blur hurts it most, and it can’t yet say “I don’t know this pill”. It is a research project, not a medical device.</p>
-        <p class="links"><a class="btn" href="https://medium.com/@devrojmala77/from-1-to-94-7-teaching-an-8-gb-jetson-to-identify-pills-a5e77e676fcb">Read the article</a><a class="btn line" href="https://github.com/pateldevxd/MedicineAI">View the code</a></p>
+        <p class="links"><a class="btn" href="https://medium.com/@devrojmala77/from-1-to-94-7-teaching-an-8-gb-jetson-to-identify-pills-a5e77e676fcb" data-goatcounter-click="medium-article">Read the article</a><a class="btn line" href="https://github.com/pateldevxd/MedicineAI" data-goatcounter-click="code-medicineai">View the code</a></p>
       </div>
       <figure>
         <img src="images/medicineai-app.png" width="1000" height="1250" loading="lazy" alt="MedicineAI web app showing front and back photos of a red capsule, with Ramipril ranked first among five matches">
@@ -108,7 +108,7 @@
     <div class="about">
       <p>MedicineAI builds on ePillID, a research benchmark from 2020 written for Python 3.6. I got it running on PyTorch 2.8 on the Jetson and fixed crashes with current versions of PyTorch and NumPy.</p>
       <p>I also traced a leak that lost 300 to 600 MB of memory at every validation. I’ve submitted the fixes to the original project.</p>
-      <p class="links"><a class="btn" href="https://github.com/usuyama/ePillID-benchmark/pull/11">See the pull request</a><a class="btn line" href="https://github.com/pateldevxd/ePillID-benchmark/tree/medicineai-jetson">View my version</a></p>
+      <p class="links"><a class="btn" href="https://github.com/usuyama/ePillID-benchmark/pull/11" data-goatcounter-click="epillid-pull-request">See the pull request</a><a class="btn line" href="https://github.com/pateldevxd/ePillID-benchmark/tree/medicineai-jetson" data-goatcounter-click="code-epillid">View my version</a></p>
     </div>
   </div>
 </section>
@@ -119,7 +119,7 @@
       <h2>Late deliveries cost a store its good reviews</h2>
       <p>An end-to-end analysis of about 100,000 real orders from Olist, a Brazilian marketplace. It runs from raw CSVs through SQL, Spark and a daily Airflow pipeline to forecasting models.</p>
       <p>The weekly demand forecast has 6% lower error than a four-week average. Predicting repeat buyers proved much harder: first-order data is only a weak signal, with an AUC of 0.57.</p>
-      <p class="links"><a class="btn" href="https://github.com/pateldevxd/retail-sales-analytics">View the code</a></p>
+      <p class="links"><a class="btn" href="https://github.com/pateldevxd/retail-sales-analytics" data-goatcounter-click="code-retail">View the code</a></p>
     </div>
     <div class="stars">
       <p><b>4.3</b><span>average stars when an order arrives early or on time</span></p>
@@ -134,7 +134,7 @@
     <div>
       <h2>Telling the model which bottle it was looking at</h2>
       <p>For the Krones Vision AI Challenge on Kaggle, I combined EfficientNetV2 image features with a learned embedding of the bottle type. Five-fold validation rose from 0.947 to 0.952 with the change.</p>
-      <p class="links"><a class="btn" href="https://github.com/pateldevxd/krones-vision-ai">View the code</a></p>
+      <p class="links"><a class="btn" href="https://github.com/pateldevxd/krones-vision-ai" data-goatcounter-click="code-krones">View the code</a></p>
     </div>
   </div>
 </section>
@@ -160,17 +160,17 @@
         <h3>DorkPilot</h3>
         <p>My Chrome extension works through whole lists of these queries on Google, Bing, DuckDuckGo or Brave. You start each search; it saves the results, removes duplicates and exports them to CSV, Excel or JSON.</p>
         <p>Plain JavaScript, with 39 unit tests and browser tests in a real Chrome.</p>
-        <p class="links"><a class="btn" href="https://github.com/pateldevxd/jobpilote">View the code</a></p>
+        <p class="links"><a class="btn" href="https://github.com/pateldevxd/jobpilote" data-goatcounter-click="code-dorkpilot">View the code</a></p>
       </div>
       <div>
         <h3>Google query collection</h3>
         <p>Search queries for machine learning roles in Germany. I scored a first batch on a test run of 168 results, and the best query returned 8 relevant hits out of 9.</p>
-        <p class="links"><a class="btn line" href="https://github.com/pateldevxd/jobdash">See the queries</a></p>
+        <p class="links"><a class="btn line" href="https://github.com/pateldevxd/jobdash" data-goatcounter-click="code-query-collection">See the queries</a></p>
       </div>
       <div>
         <h3>Dork Engine</h3>
         <p>An early-stage plan for generating search queries and checking by hand which ones reliably find the right pages. So far it sets out the goals and scope.</p>
-        <p class="links"><a class="btn line" href="https://github.com/pateldevxd/dork-engine">Read the plan</a></p>
+        <p class="links"><a class="btn line" href="https://github.com/pateldevxd/dork-engine" data-goatcounter-click="code-dork-engine">Read the plan</a></p>
       </div>
     </div>
   </div>
@@ -237,8 +237,10 @@
   <div class="wrap">
     <h2>Let’s talk</h2>
     <p>Questions about a project, or want to work together? Send me an email.</p>
-    <p class="links"><a class="btn" href="mailto:devrojmala77@gmail.com">devrojmala77@gmail.com</a><a class="btn line" href="Dev-Rojmala-CV.pdf" download>Download CV</a><a class="btn line" href="https://www.linkedin.com/in/dev-rojmala/">LinkedIn</a><a class="btn line" href="https://github.com/pateldevxd/">GitHub</a><a class="btn line" href="https://medium.com/@devrojmala77">Medium</a></p>
+    <p class="links"><a class="btn" href="mailto:devrojmala77@gmail.com" data-goatcounter-click="email">devrojmala77@gmail.com</a><a class="btn line" href="Dev-Rojmala-CV.pdf" data-goatcounter-click="download-cv" download>Download CV</a><a class="btn line" href="https://www.linkedin.com/in/dev-rojmala/" data-goatcounter-click="linkedin">LinkedIn</a><a class="btn line" href="https://github.com/pateldevxd/" data-goatcounter-click="github-profile">GitHub</a><a class="btn line" href="https://medium.com/@devrojmala77" data-goatcounter-click="medium-profile">Medium</a></p>
+    <p class="note">This site counts visits with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, without cookies.</p>
   </div>
 </footer>
+<script data-goatcounter="https://devrojmala.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
